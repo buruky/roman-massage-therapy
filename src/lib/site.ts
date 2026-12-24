@@ -23,6 +23,9 @@ export const site = {
   ],
 };
 
+/** Empty on the real site. Next does not add it to image paths by itself. */
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** Jane page with the free times for one treatment. */
 export const bookTreatmentUrl = (janeId: number) =>
   `${site.bookingUrl}#/staff_member/1/treatment/${janeId}`;

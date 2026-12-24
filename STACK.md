@@ -7,6 +7,8 @@
   No `@opennextjs/cloudflare`: booking and payment happen in Jane and there is no contact form, so there is
   no server code. Host `out/` on Cloudflare as static assets. Adding a form that sends email means going back
   to the default hosting setup, or using a form service.
+- **Demo**: every push to `main` puts the site on GitHub Pages through `.github/workflows/deploy.yml`, hidden
+  from search engines. Remove that file when the real site is live.
 - Images are not resized at build time. Save them as WebP in `public/images/`, about 1500px wide.
 - Fonts: Libre Caslon Condensed (headings) and Hanken Grotesk (text).
 

@@ -19,7 +19,9 @@ const description =
   "Massage from $100 and facials from $50 on Macleod Trail SW, across from CF Chinook Centre. Open every day, 9 am to 9 pm. Book online.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(process.env.DEMO_URL ?? site.url),
+  // Keeps the demo out of Google.
+  robots: process.env.DEMO_URL ? { index: false, follow: false } : undefined,
   title: {
     default: `${site.name} | Massage and facials in Calgary`,
     template: `%s | ${site.name}`,

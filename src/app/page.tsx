@@ -6,7 +6,7 @@ import { Photo } from "@/components/Photo";
 import { TreatmentMenu } from "@/components/TreatmentMenu";
 import { TreatmentRows } from "@/components/TreatmentRows";
 import { care, facials, massages, photos, story } from "@/lib/content";
-import { site } from "@/lib/site";
+import { basePath, site } from "@/lib/site";
 
 export default function Home() {
   const words = story.statement.split(" ");
@@ -15,9 +15,9 @@ export default function Home() {
     <>
       <section className="on-dark relative flex h-svh min-h-[36rem] items-end overflow-hidden bg-ink text-white">
         <picture>
-          <source media="(min-aspect-ratio: 1/1)" srcSet="/images/hero-wide.webp" />
+          <source media="(min-aspect-ratio: 1/1)" srcSet={`${basePath}/images/hero-wide.webp`} />
           <img
-            src="/images/hero-tall.webp"
+            src={`${basePath}/images/hero-tall.webp`}
             alt={photos.hero.alt}
             fetchPriority="high"
             className="lamp-up absolute inset-0 size-full object-cover object-[50%_40%] landscape:object-[50%_85%]"
