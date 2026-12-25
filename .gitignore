@@ -17,3 +17,4 @@ CLAUDE.local.md
 next-env.d.ts
 *.tsbuildinfo
 .taste-skill/
+.wrangler/

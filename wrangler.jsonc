@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "roman-massage-therapy",
+  "compatibility_date": "2026-12-17",
+  // Static site: upload the files `next build` writes to out/. No Worker code, no OpenNext.
+  // Without this file, `wrangler deploy` assumes a Next.js server app and the deploy fails.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

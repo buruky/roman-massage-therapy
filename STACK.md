@@ -5,7 +5,7 @@
 ## Changes from default
 - **Static export** (`output: "export"` in `next.config.ts`). `npm run build` writes plain files to `out/`.
   No `@opennextjs/cloudflare`: booking and payment happen in Jane and there is no contact form, so there is
-  no server code. Host `out/` on Cloudflare as static assets. Adding a form that sends email means going back
+  no server code. `wrangler.jsonc` tells `npx wrangler deploy` to upload `out/` to Cloudflare as static assets. Adding a form that sends email means going back
   to the default hosting setup, or using a form service.
 - **Demo**: every push to `main` puts the site on GitHub Pages through `.github/workflows/deploy.yml`, hidden
   from search engines. Remove that file when the real site is live.
