@@ -67,21 +67,18 @@ export default function Home() {
         <Photo photo={photos.face} className="fade-y -mb-hang ml-[12%] aspect-[4/5] md:aspect-[4/3] lg:-mt-hang lg:mr-12 lg:ml-0 lg:aspect-auto" />
       </section>
 
-      <section className="pt-[calc(var(--spacing-hang)+6rem)] pb-12 md:pt-[calc(var(--spacing-hang)+9rem)] md:pb-20">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-[42fr_58fr]">
-            <h2>The rooms</h2>
-            <p className="max-w-[34ch] font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight">
-              Two treatment rooms in Suite 430, each with a big window. One looks across to CF
-              Chinook Centre.
-            </p>
-          </div>
-          {/* One wide, one narrow, at one height. */}
-          <div className="mt-14 grid grid-cols-[3fr_2fr] gap-2 max-md:h-72 md:mt-24 md:h-[clamp(24rem,46vw,46rem)] md:grid-cols-[42fr_58fr] md:gap-5">
-            <Photo photo={photos.roomWindow} className="max-md:order-2" />
-            <Photo photo={photos.roomLamp} />
-          </div>
+      {/* The photo runs off the left edge, opposite the facial photo above it. */}
+      <section className="grid gap-12 pt-[calc(var(--spacing-hang)+5rem)] pb-12 md:pb-20 lg:grid-cols-[58fr_42fr] lg:gap-0">
+        <div className="px-5 md:px-12 lg:self-end lg:pl-20">
+          <h2>The rooms</h2>
+          <p className="mt-6 max-w-[22ch] font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight">
+            Two treatment rooms in Suite 430, each with a big window.
+          </p>
         </div>
+        <Photo
+          photo={{ ...photos.roomWindow, position: "50% 92%" }}
+          className="mr-[12%] aspect-[4/5] md:aspect-[5/4] lg:order-first lg:mr-0 lg:aspect-auto lg:h-[min(88svh,60rem)]"
+        />
       </section>
 
       <section className="relative overflow-hidden">
