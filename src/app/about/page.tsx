@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `About ${site.owner}`,
-  description: `${site.owner} offers massage therapy and facials on Macleod Trail SW in Calgary. Read why they started, where they trained and what the rooms are like.`,
+  description: `${site.owner} offers massage therapy and facials on Macleod Trail SW in Calgary. Read why they started, where they trained and what the treatment space is like.`,
 };
 
 export default function AboutPage() {
@@ -17,11 +17,15 @@ export default function AboutPage() {
         <div className="wrap flex flex-col justify-end pt-10 pb-20 lg:pt-40 lg:pr-6 lg:pb-12 lg:pl-[max(3rem,calc(50vw-57rem))]">
           <h1 className="rise lg:text-[clamp(5.5rem,10vw,11rem)]!">I’m Stiroman Tesfamichael</h1>
           <p className="mt-8 max-w-[44ch] text-lg md:mt-10 md:text-xl">{story.statement}</p>
+          <div className="mt-8 grid max-w-[60ch] gap-4 text-lg leading-snug">
+            {story.bio.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         </div>
-        <div className="relative h-[58svh] max-lg:order-first lg:h-auto">
-          <Photo photo={photos.curtain} priority className="h-full" />
-          {/* Keeps the white header readable over lit skin. */}
-          <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-ink/85 to-transparent" />
+        {/* Starts below the header, so the bar never covers the face. */}
+        <div className="pt-[clamp(4.75rem,7.5vw,7rem)] max-lg:order-first">
+          <Photo photo={photos.stiroman} priority className="h-[64svh] lg:h-full" />
         </div>
       </section>
 
@@ -47,19 +51,19 @@ export default function AboutPage() {
       </section>
 
       <section className="pt-24 pb-5 md:pt-40 md:pb-12 lg:grid lg:grid-cols-[52fr_42fr] lg:gap-[5vw]">
-        <Photo photo={photos.roomWindow} className="aspect-[4/5] -mt-[calc(var(--spacing-hang)+6rem)] max-lg:mr-5 md:-mt-[calc(var(--spacing-hang)+10rem)] md:max-lg:mr-12 lg:self-start" />
+        <Photo photo={photos.roomBrown} className="aspect-[4/5] -mt-[calc(var(--spacing-hang)+6rem)] max-lg:mr-5 md:-mt-[calc(var(--spacing-hang)+10rem)] md:max-lg:mr-12 lg:self-start" />
         <div className="flex flex-col justify-between gap-16 pt-14 lg:pt-32">
           <div className="px-5 md:px-12 lg:px-0">
-            <h2>The rooms</h2>
+            <h2>The space</h2>
             <p className="mt-8 max-w-[36ch] text-lg md:text-xl">
-              There are two treatment rooms in Suite 430, each with a big window. One looks across to
-              CF Chinook Centre.
+              You will find me in Suite 430, with a big window, a warm salt lamp and a soft blanket
+              on the table.
             </p>
           </div>
-          <Photo photo={photos.roomLamp} className="aspect-[3/2] max-lg:ml-5 md:max-lg:ml-12" />
+          <Photo photo={photos.roomTray} className="aspect-[4/3] max-lg:ml-5 md:max-lg:ml-12" />
         </div>
       </section>
-      <Photo photo={photos.roomQuilt} className="aspect-[4/5] md:aspect-[2/1]" />
+      <Photo photo={photos.roomPurple} className="aspect-[4/5] md:aspect-[2/1]" />
     </>
   );
 }

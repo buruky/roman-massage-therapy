@@ -41,12 +41,13 @@ const jsonLd = {
   image: `${site.url}/og.jpg`,
   telephone: site.phone.tel,
   email: site.email,
-  priceRange: "$50 to $150",
+  priceRange: "$50 to $250",
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
     addressLocality: site.address.city,
     addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
     addressCountry: "CA",
   },
   openingHoursSpecification: {

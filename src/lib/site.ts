@@ -9,10 +9,10 @@ export const site = {
   phone: { display: "(403) 228-4763", tel: "+14032284763" },
   email: "romanhandmassage@gmail.com",
   address: {
-    // TODO: postal code not given by the client.
     street: "5920 Macleod Trail SW, Suite 430",
     city: "Calgary",
     region: "AB",
+    postalCode: "T2H 0K2",
   },
   hours: { days: "Monday to Sunday", time: "9 am to 9 pm", opens: "09:00", closes: "21:00" },
   mapUrl:

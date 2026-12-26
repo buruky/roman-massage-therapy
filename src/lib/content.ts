@@ -7,6 +7,8 @@ export type Treatment = {
   minutes?: number;
   /** Dollars. Missing when the client has not given a price. */
   price?: number;
+  /** The price is a starting price. */
+  from?: boolean;
   note?: string;
   text: string;
   image?: Photo;
@@ -18,16 +20,17 @@ export const photos = {
   hero: { src: "/images/hero-wide.webp", alt: "A hand resting on a client's shoulder in low sunlight, a cream towel over the lower back", position: "50% 40%" },
   face: { src: "/images/face.webp", alt: "Woman with closed eyes and bare skin in hard sunlight", position: "50% 40%" },
   neck: { src: "/images/neck.webp", alt: "Neck and collarbones in soft shade", position: "50% 50%" },
-  curtain: { src: "/images/curtain.webp", alt: "Sunlight falling across cream cloth", position: "50% 50%" },
   linen: { src: "/images/linen.webp", alt: "Folds of cream linen", position: "50% 50%" },
   towels: { src: "/images/towels.webp", alt: "White towels stacked in sunlight", position: "50% 50%" },
-  // The client's own rooms, colour graded.
+  // The client's own photos.
+  stiroman: { src: "/images/stiroman.webp", alt: "Stiroman Tesfamichael smiling with arms crossed, in burgundy scrubs", position: "50% 12%" },
+  roomBrown: { src: "/images/room-brown.webp", alt: "Massage table with white sheets and a brown blanket, beside a lit salt lamp and a wide window", position: "30% 70%" },
+  roomPurple: { src: "/images/room-purple.webp", alt: "Massage table with white sheets and a purple blanket, in a sunlit room with a wide window", position: "40% 60%" },
+  roomTray: { src: "/images/room-tray.webp", alt: "Glass jars of amber resin, wood pieces and white crystals on a towel-lined trolley", position: "50% 60%" },
   roomLamp: { src: "/images/room-lamp.webp", alt: "Treatment room with a massage table, a lit salt lamp and a window facing CF Chinook Centre", position: "60% 60%" },
-  roomQuilt: { src: "/images/room-quilt.webp", alt: "Treatment room with a quilted massage table and a round black mirror", position: "40% 60%" },
-  roomWindow: { src: "/images/room-window.webp", alt: "Treatment room with a massage table beside a tall window", position: "50% 70%" },
 } satisfies Record<string, Photo>;
 
-// Prices and lengths copied from romanmassagetherapy.janeapp.com on 2026-12-21.
+// Prices and lengths copied from romanmassagetherapy.janeapp.com on 2026-12-25.
 export const massages: Treatment[] = [
   {
     id: "deep-tissue",
@@ -52,7 +55,7 @@ export const massages: Treatment[] = [
     janeId: 10,
     name: "Therapeutic massage",
     minutes: 60,
-    price: 130,
+    price: 140,
     text: "Starts with an assessment, then combines deep tissue, trigger point work and stretching around the area that bothers you.",
     image: { src: "/images/therapeutic.webp", alt: "Two hands working a client's lower back beside a draped white sheet", position: "60% 40%" },
   },
@@ -103,14 +106,42 @@ export const massages: Treatment[] = [
   },
 ];
 
+/** Facials and body treatments. The treatments page shows the first two large. */
 export const facials: Treatment[] = [
   {
     id: "microneedling",
     name: "Microneedling",
     minutes: 60,
-    price: 150,
-    note: "New client price. Call to book.",
+    price: 250,
+    from: true,
+    note: "The price depends on the treatment area and serum. Call to book.",
     text: "A pen with very fine needles is passed over the skin. Stop peels, lasers and IPL about two weeks before.",
+  },
+  {
+    id: "hydrafacial",
+    janeId: 3,
+    name: "Hydrafacial",
+    minutes: 60,
+    price: 150,
+    from: true,
+    note: "The price depends on the treatment you choose.",
+    text: "Pause retinoids, exfoliating acids and scrubs for at least 48 hours before. Avoid sunburn, and skip waxing and threading for one to two weeks.",
+  },
+  {
+    id: "european-facial",
+    janeId: 14,
+    name: "Classic European facial",
+    minutes: 60,
+    price: 99,
+    text: "A hands-on facial in several steps: deep cleansing, gentle exfoliation, extraction where needed, massage and hydration.",
+  },
+  {
+    id: "microdermabrasion",
+    janeId: 13,
+    name: "Microdermabrasion",
+    minutes: 60,
+    price: 120,
+    text: "Gentle exfoliation that buffs away the dull top layer of skin.",
   },
   {
     id: "dermaplaning",
@@ -120,21 +151,26 @@ export const facials: Treatment[] = [
     price: 50,
     text: "A fine blade lifts away dead skin and peach fuzz, so skin feels smoother the same day.",
   },
-  // TODO: the client has not given a price or length for the three below.
   {
-    id: "basic-facial",
-    name: "Basic facial",
-    text: "A straightforward facial, and a good first visit if you are new to them.",
+    id: "body-steam",
+    janeId: 15,
+    name: "Aromatherapy body steam",
+    minutes: 60,
+    price: 120,
+    text: "A traditional aromatic wood-steam bath, known as weyba tis. You are wrapped in a blanket or robe to hold in the fragrance.",
   },
   {
-    id: "microdermabrasion",
-    name: "Microdermabrasion",
-    text: "Gentle exfoliation that buffs away the dull top layer of skin.",
+    id: "body-scrub",
+    janeId: 16,
+    name: "Body scrub and exfoliation",
+    minutes: 60,
+    price: 120,
+    text: "A full-body scrub that gently removes dead skin cells and helps your moisturizer absorb.",
   },
   {
     id: "avologi",
     name: "Avologi facial",
-    // TODO: client wrote "Avologi labs". Confirm what the treatment is and add a description.
+    // TODO: on the intake form ("Avologi labs") but not in Jane or the client's price list. Still offered?
     text: "A facial with Avologi. Call or text to ask whether it suits your skin.",
   },
 ];
@@ -163,6 +199,11 @@ export const story = {
   body: [
     "I am passionate about self care, and I know how hard it is to find someone you trust with it.",
     "I want to help people feel more confident in themselves. I also want you to feel enough confidence in me to let me treat you.",
+  ],
+  bio: [
+    "I completed the 300-hour massage therapy program at Makami College in Calgary, and I am a member in good standing of the Certified Registered Massage Therapist Association (CRMTA).",
+    "I use neuromuscular techniques, including Swedish massage, myofascial release and cupping. I have a special interest in neck and lower back conditions, and I am certified in prenatal and postnatal massage.",
+    "No two clients are alike, so I adapt each treatment to your needs and goals. My focus is on helping you relieve pain, restore balance and feel physically comfortable.",
   ],
   // TODO: confirm spelling and exact credential names with the client.
   training: [

@@ -15,9 +15,6 @@ export function TreatmentRows({
         const link = t.janeId
           ? { href: bookTreatmentUrl(t.janeId), target: "_blank", rel: "noopener" }
           : { href: `tel:${site.phone.tel}` };
-        const detail = [t.minutes && `${t.minutes} min`, t.id === "microneedling" && "new clients"]
-          .filter(Boolean)
-          .join(", ");
         return (
           <li key={t.id}>
             <a
@@ -28,10 +25,10 @@ export function TreatmentRows({
             >
               <span className="min-w-0 flex-1 leading-snug">
                 <span className="block text-[1.125rem] font-medium md:text-[1.1875rem]">{t.name}</span>
-                {detail && <span className="block text-[0.9375rem] opacity-75">{detail}</span>}
+                {t.minutes && <span className="block text-[0.9375rem] opacity-75">{t.minutes} min</span>}
               </span>
               <span className={`shrink-0 tabular-nums ${t.price ? "text-[1.1875rem]" : "text-[0.9375rem] opacity-75"}`}>
-                {t.price ? `$${t.price}` : "Ask for price"}
+                {t.price ? `${t.from ? "from " : ""}$${t.price}` : "Ask for price"}
               </span>
               <span className="inline-flex h-10 w-[4.5rem] shrink-0 items-center justify-center border border-current/40 text-[0.9375rem] font-medium transition-colors duration-200 group-hover:border-apricot group-hover:bg-apricot group-hover:text-ink">
                 {t.janeId ? "Book" : "Call"}

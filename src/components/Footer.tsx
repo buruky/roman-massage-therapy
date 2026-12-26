@@ -18,7 +18,7 @@ export function Footer() {
             <a href={site.mapUrl} className="link">
               {address.street}
               <br />
-              {address.city}, {address.region}
+              {address.city}, {address.region} {address.postalCode}
             </a>
             <p className="mt-3">
               {hours.days}

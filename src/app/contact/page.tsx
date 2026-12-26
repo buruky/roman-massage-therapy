@@ -54,7 +54,7 @@ export default function ContactPage() {
                 pick a time.
               </p>
               <p>
-                If you are a new client and would like microneedling, book by phone at{" "}
+                For microneedling, book by phone at{" "}
                 <a href={`tel:${phone.tel}`} className="link whitespace-nowrap">{phone.display}</a>.
               </p>
             </div>

@@ -61,7 +61,7 @@ export default function Home() {
 
       <section className="on-dark bg-wine text-white lg:grid lg:min-h-[84svh] lg:grid-cols-[48fr_52fr]">
         <div className="wrap flex flex-col justify-center gap-10 py-20 lg:max-w-none lg:py-28 lg:pl-[max(3rem,calc(50vw-57rem))]">
-          <h2>Facials</h2>
+          <h2>Facials and body care</h2>
           <TreatmentRows treatments={facials} />
         </div>
         <Photo photo={photos.face} className="fade-y -mb-hang ml-[12%] aspect-[4/5] md:aspect-[4/3] lg:-mt-hang lg:mr-12 lg:ml-0 lg:aspect-auto" />
@@ -70,13 +70,14 @@ export default function Home() {
       {/* The photo runs off the left edge, opposite the facial photo above it. */}
       <section className="grid gap-12 pt-[calc(var(--spacing-hang)+5rem)] pb-12 md:pb-20 lg:grid-cols-[58fr_42fr] lg:gap-0">
         <div className="px-5 md:px-12 lg:self-end lg:pl-20">
-          <h2>The rooms</h2>
+          <Photo photo={photos.roomTray} className="mb-14 aspect-[4/5] max-lg:hidden lg:max-w-[24rem]" />
+          <h2>The space</h2>
           <p className="mt-6 max-w-[22ch] font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight">
-            Two treatment rooms in Suite 430, each with a big window.
+            A big window, a warm salt lamp and a soft blanket, in Suite 430.
           </p>
         </div>
         <Photo
-          photo={{ ...photos.roomWindow, position: "50% 92%" }}
+          photo={photos.roomBrown}
           className="mr-[12%] aspect-[4/5] md:aspect-[5/4] lg:order-first lg:mr-0 lg:aspect-auto lg:h-[min(88svh,60rem)]"
         />
       </section>

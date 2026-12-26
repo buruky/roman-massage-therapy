@@ -8,24 +8,28 @@ import { bookTreatmentUrl, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Massage and facial prices",
   description:
-    "Prices and lengths for massage and facials on Macleod Trail SW in Calgary, including deep tissue, relaxation, prenatal, microneedling and dermaplaning.",
+    "Prices and lengths for massage and facials on Macleod Trail SW in Calgary, including deep tissue, relaxation, prenatal, microneedling, Hydrafacial and body scrubs.",
 };
 
 // Each massage has its own place in the layout: a new one in content.ts must also be placed here.
 const [deepTissue, relaxation, therapeutic, hotStone, cupping, prenatal, lymphatic, under18] = massages;
-const priced = facials.filter((t) => t.price);
-const unpriced = facials.filter((t) => !t.price);
+const featured = facials.slice(0, 2);
+const otherFacials = facials.slice(2);
 
 const action = "link inline-flex min-h-11 items-center text-lg";
 
 /** Price and minutes share the right edge, so prices line up down the page. */
 function Entry({ t, big = false, className = "" }: { t: Treatment; big?: boolean; className?: string }) {
-  const size = big ? "text-[min(10.2vw,2.5rem)] leading-none md:text-[clamp(2.5rem,5vw,4.75rem)]" : "text-[clamp(2.1rem,2.8vw,2.9rem)] leading-[1.05]";
+  const size = big ? "text-[min(9vw,2.5rem)] leading-none md:text-[clamp(2.5rem,5vw,4.75rem)]" : "text-[clamp(2.1rem,2.8vw,2.9rem)] leading-[1.05]";
   return (
     <article id={t.id} className={`${big ? "" : "max-w-[32rem]"} ${className}`}>
-      <div className="flex items-baseline justify-between gap-6">
+      <div className="flex items-baseline justify-between gap-3 md:gap-6">
         <h3 className={size}>{t.name}</h3>
-        {t.price && <p className={`font-display tabular-nums ${size}`}>${t.price}</p>}
+        {t.price && (
+          <p className={`shrink-0 font-display tabular-nums ${size}`}>
+            {t.from && <span className="text-base md:text-lg">from </span>}${t.price}
+          </p>
+        )}
       </div>
       <div className="mt-5 flex justify-between gap-8 text-lg leading-snug">
         <p className="max-w-[34ch]">{t.text}</p>
@@ -116,17 +120,17 @@ export default function TreatmentsPage() {
       <section id="facials" className="on-dark bg-wine text-white">
         <div className="lg:grid lg:grid-cols-[58fr_42fr]">
           <div className="flex flex-col gap-16 px-5 py-20 md:px-12 lg:justify-between lg:gap-32 lg:py-28 lg:pr-20">
-            <h2 className="text-[clamp(3.6rem,8.6vw,8.5rem)]!">Facials</h2>
+            <h2 className="text-[clamp(3.6rem,8.6vw,8.5rem)]!">Facials and body care</h2>
             <div className="grid gap-16 lg:gap-24">
-              {priced.map((t) => (
+              {featured.map((t) => (
                 <Entry key={t.id} t={t} big />
               ))}
             </div>
           </div>
           <Photo photo={photos.neck} className="aspect-[4/5] md:aspect-[4/3] lg:-mt-hang lg:mr-12 lg:aspect-auto lg:min-h-svh" />
         </div>
-        <div className="wrap grid max-w-none! gap-14 py-20 lg:grid-cols-3 lg:gap-16 lg:py-32">
-          {unpriced.map((t) => (
+        <div className="wrap grid max-w-none! gap-x-10 gap-y-14 py-20 lg:grid-cols-2 lg:gap-y-16 lg:py-32 xl:grid-cols-3">
+          {otherFacials.map((t) => (
             <Entry key={t.id} t={t} />
           ))}
         </div>
